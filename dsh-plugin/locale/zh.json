@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "游戏工作室",
+    "description": "把 Claude Code Game Studios 工作流接入 DeepSeek Harness：随包提供 78 个游戏开发技能（原型、设计、冲刺、QA、发布）、49 个专家 agent 人设，并通过工作区的 .claude/ 目录运行会话、工具与停止钩子。技能出现在会话技能目录中，也可用 /名称 直接调用；agent 人设通过 game_studios_agents 列出和读取；game_studios_probe 报告资源挂载与钩子健康状态。"
+  }
+}

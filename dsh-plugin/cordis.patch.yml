@@ -1,0 +1,6 @@
+# dsh-game-studios — DeepSeek Harness bundle layer.
+# Inserted into the profile by `plugin_manager install_bundle` or `dsh plugin add`.
+- insert:
+    - id: dsh-game-studios
+      name: 'dsh-game-studios'
+      config: {}
