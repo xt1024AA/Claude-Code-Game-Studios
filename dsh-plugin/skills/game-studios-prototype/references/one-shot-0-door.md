@@ -1,6 +1,6 @@
-# /prototype — One-shot 0: Bring it in
+# /game-studios-prototype — One-shot 0: Bring it in
 
-> Part of `/prototype`. `SKILL.md` names when to read this file; the settings it
+> Part of `/game-studios-prototype`. `SKILL.md` names when to read this file; the settings it
 > resolved and the rules under its later headings still apply here.
 
 The person already has a game that runs in a browser: one `.html` file, or a folder with an
@@ -13,7 +13,7 @@ a one-shot. The original is only ever read: nothing in it is edited, moved or de
 
 ## 1. When it runs
 
-`/prototype --from <path>`, or a message that brings a game without it (a path to a game,
+`/game-studios-prototype --from <path>`, or a message that brings a game without it (a path to a game,
 "bring in my game"). `/start` sends people here when it finds a game in the project.
 
 ## 2. Look first

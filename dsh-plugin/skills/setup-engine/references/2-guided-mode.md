@@ -95,7 +95,7 @@ Do not use a simple scoring matrix that eliminates engines. Instead, reason thro
 **Engine honest tradeoffs:**
 
 **Web** (TypeScript, Vite, Canvas 2D and Web Audio; `docs/engine-reference/web/VERSION.md`)
-- Genuine strengths: plays in any browser, shared with one link or on itch.io; the quickest start (`/prototype` builds the same kind of game); no editor to learn; tests run headless; free and open source
+- Genuine strengths: plays in any browser, shared with one link or on itch.io; the quickest start (`/game-studios-prototype` builds the same kind of game); no editor to learn; tests run headless; free and open source
 - Real limitations: no visual editor or asset store; heavy 3D and large worlds are limited by the browser; no console release; phone stores need a wrapper
 - Best fit: 2D and light 3D; first games, jams and games meant to be shared by link
 

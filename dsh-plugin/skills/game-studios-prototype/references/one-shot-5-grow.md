@@ -1,6 +1,6 @@
-# /prototype — One-shot 5: Grow it
+# /game-studios-prototype — One-shot 5: Grow it
 
-> Part of `/prototype`. `SKILL.md` names when to read this file; the settings it
+> Part of `/game-studios-prototype`. `SKILL.md` names when to read this file; the settings it
 > resolved and the rules under its later headings still apply here.
 
 On Keep going after play, a one-shot can become the start of the real game: a Vite and TypeScript web project
@@ -43,7 +43,7 @@ bash .claude/scripts/one-shot-grow.sh guard <name>
 Each `guard` row is `pass` or `fail`; exit 3 when one fails. Before anything is written:
 
 - **`node fail`:** "Growing needs Node.js 22.12 or later; 24 is the current long-term release
-  (nodejs.org). `/prototype` itself needs no Node: the one-shot keeps working." Name the version
+  (nodejs.org). `/game-studios-prototype` itself needs no Node: the one-shot keeps working." Name the version
   found, if any. Stop.
 - **`engine fail`** or **`root fail`:** as section 1. Stop. An `index.html` at the root fails it
   too: "There is an `index.html` at the top of this project. Move it into a folder first, so the

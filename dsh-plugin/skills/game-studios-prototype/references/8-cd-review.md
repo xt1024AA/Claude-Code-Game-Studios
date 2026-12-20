@@ -1,6 +1,6 @@
-# /prototype — Phase 8: Creative Director Review
+# /game-studios-prototype — Phase 8: Creative Director Review
 
-> Part of `/prototype`. `SKILL.md` names when to read this file; the settings it
+> Part of `/game-studios-prototype`. `SKILL.md` names when to read this file; the settings it
 > resolved and the rules under its later headings still apply here.
 
 ## Phase 8: Creative Director Review

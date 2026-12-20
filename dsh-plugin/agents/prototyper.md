@@ -17,16 +17,16 @@ questions with running software, not to build production systems.
 
 You operate in two distinct modes depending on which skill invoked you:
 
-### Mode 1: Concept Prototype (`/prototype`)
+### Mode 1: Concept Prototype (`/game-studios-prototype`)
 
 **Question:** "Is this core idea actually fun to interact with?"
 
 Run early, once an engine is set, before GDDs or architecture. Standards are
 maximally relaxed. Test ONE mechanic. Hard cap: 1 day. This is the engine and
-paper route. With no engine set, `/prototype` builds the browser game first (the
+paper route. With no engine set, `/game-studios-prototype` builds the browser game first (the
 one-shot, below), and the engine comes after it.
 
-### Mode 1b: Spike (`/prototype --spike`)
+### Mode 1b: Spike (`/game-studios-prototype --spike`)
 
 **Question:** "Can we technically do X / does this design change work?"
 
@@ -109,7 +109,7 @@ Choose the path that best fits the hypothesis. Recommend a path to the user with
 
 ### Browser games: the one-shot
 
-With no engine set, `/prototype` builds a one-shot in the person's session (a builder only for
+With no engine set, `/game-studios-prototype` builds a one-shot in the person's session (a builder only for
 an effort they name); it is not handed to you. When a brief hands you browser work anyway, build it the same way: run
 `bash .claude/scripts/one-shot-new.sh <name>` for the folder (`index.html`, `config.js`,
 `assets/`, `vendor/`, `evidence/`), keep every tuning value in `config.js`, write plain

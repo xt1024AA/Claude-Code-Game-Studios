@@ -1,6 +1,6 @@
-# /prototype — One-shot 2c: The small check
+# /game-studios-prototype — One-shot 2c: The small check
 
-> Part of `/prototype`. The build file names when to read this file.
+> Part of `/game-studios-prototype`. The build file names when to read this file.
 
 **In this file:** 1 Write the brief words · 2 Run it · 3 Read the rows, fix once · 4 The brief
 checklist · 5 Record the results

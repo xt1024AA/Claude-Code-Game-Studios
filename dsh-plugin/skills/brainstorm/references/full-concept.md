@@ -188,16 +188,16 @@ List every step, in order.
 
 **Prototype-first** (the core mechanic is unproven):
 1. `/setup-engine`
-2. `/prototype [core mechanic]`: is it fun, in a day at most, throwaway code
+2. `/game-studios-prototype [core mechanic]`: is it fun, in a day at most, throwaway code
 3. PROCEED: `/art-bible`, then design-first steps 5-10 with what the prototype taught
 4. PIVOT: `/brainstorm` again with the learnings
 5. After design and architecture, `/vertical-slice` before committing to sprints
 
 With no engine named in Phase 6, prototype-first is the recommended path, and its first step is
-`/prototype` instead: a playable browser game from the concept, before any engine.
-Say "Type `/prototype` to build it." and do not start it yourself: a typed `/brainstorm` runs its
+`/game-studios-prototype` instead: a playable browser game from the concept, before any engine.
+Say "Type `/game-studios-prototype` to build it." and do not start it yourself: a typed `/brainstorm` runs its
 turn on this skill's model, and the build must run on the session's. With an engine named, add
-one line: "`/prototype --path html` makes a browser sketch first; not recommended, since the game
+one line: "`/game-studios-prototype --path html` makes a browser sketch first; not recommended, since the game
 is rebuilt in [engine]."
 
 Then a summary: the pitch, pillars, primary player type, engine preference, biggest risk and the

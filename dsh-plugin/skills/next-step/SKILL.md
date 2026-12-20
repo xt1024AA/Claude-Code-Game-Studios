@@ -9,7 +9,7 @@ description: "Names the one next step: make a game, change it after play, grow i
 This skill is read-only — it reports findings but writes no files.
 
 This skill figures out where the project is and tells you the one thing to do
-next. The main path comes first: make a game (`/prototype`), change it after you
+next. The main path comes first: make a game (`/game-studios-prototype`), change it after you
 play it, then grow it into a project you keep building. The stages below, with
 their design documents, agents, `team-*` pipelines and stage gates, are **studio
 mode**, the path at `workflow` `standard` or `full`. It is **lightweight** — not a full
@@ -197,18 +197,18 @@ step is the first of these that applies:
      and ask for changes in plain words ("make the jump higher"). Once
      played (its folder has a `feel-log.md` or a `REPORT.md`, or its brief
      an `After play:` line or a line under `## Keep`) → `→ Next up` is to
-     grow it: `/prototype` and say grow it (its
+     grow it: `/game-studios-prototype` and say grow it (its
      verdict, then one question: keep iterating, or grow it into a real web
      project), with `/setup-engine` under "Coming up after that" for an
      engine instead
    - When the person asks for a change to a made game, or says they love or
-     hate it, `→ Next up` is `/prototype` with their words, whatever else this
+     hate it, `→ Next up` is `/game-studios-prototype` with their words, whatever else this
      list finds: it makes a change with an accept-or-undo question and a
      checkpoint, takes a love-it as a Keep line, and on hate it it offers fix
      (recommended), pivot or kill. Never answer it with a change or a drop of
      your own
    - no match, and the code root holds fewer than 10 source files → no game
-     yet: `→ Next up` is `/prototype` (make a game you can play),
+     yet: `→ Next up` is `/game-studios-prototype` (make a game you can play),
      with `/setup-engine` under "Coming up after that" as the way to start
      on an engine instead. With design documents in `design/gdd/`, it is
      built from their concept doc, as in Step 5's **A design with nothing to play**
@@ -218,14 +218,14 @@ step is the first of these that applies:
    code root already holds the game (10 or more source files, the test Step 2
    uses for `production`): at `minimal` it writes `design/game-brief.md` from
    what is built. Otherwise, with nothing under `prototypes/` yet, the main
-   path first: `→ Next up` is `/prototype` (say the game in one line; on Web it
+   path first: `→ Next up` is `/game-studios-prototype` (say the game in one line; on Web it
    is playable, and writes the brief, on an engine it is a quick
    throwaway build), with `/brainstorm` under "Coming up after that" for
    someone with no idea yet. With a prototype made, `/brainstorm` (at `minimal`
    it writes the one-page brief), which on a built game would start a new idea.
 3. `create-stories` not PRESENT:
    - **a grown game** (a `production/qa/evidence/grow-*/replay.args` file) → `→ Next up` is one feature a sitting:
-     say the next feature in your own words to `/prototype` (the brief's first
+     say the next feature in your own words to `/game-studios-prototype` (the brief's first
      `[ ]` Features line is the suggestion, when there is one); it is built,
      checked and committed in one sitting. `/cut` goes under "Coming up after
      that". Stories, epics and gates only when the person asks for them (then
@@ -279,7 +279,7 @@ step is the first of these that applies:
      `OTHER` or `NO_STATUS` story a `Status:` line the route reads (`Ready`
      once it can be built)
    - **every story `Complete` (or `Done`)** → the brief's build order is done.
-     Say so, and offer three ways on: play the build; the next feature: on a grown game, `/prototype` builds it, one feature a sitting; otherwise
+     Say so, and offer three ways on: play the build; the next feature: on a grown game, `/game-studios-prototype` builds it, one feature a sitting; otherwise
      say what to add next, in your own words, and `/create-stories` adds it to the brief's Features
      (with your yes) and makes its stories; or, if the game has outgrown a one-page
      brief, `/project-settings` to raise `modes.rigor`.
@@ -330,14 +330,14 @@ to advance past the step they named even if the artifact check is ambiguous.
 **A design with nothing to play.** When `design/gdd/` holds a `.md` file and
 Glob finds no `prototypes/*/index.html`, check `engine.name` in `project.yaml`:
 
-- No engine set, or `web`: `→ Next up` is a playable first, `/prototype` built
-  from their concept doc (`/prototype design/gdd/game-concept.md`; with no
+- No engine set, or `web`: `→ Next up` is a playable first, `/game-studios-prototype` built
+  from their concept doc (`/game-studios-prototype design/gdd/game-concept.md`; with no
   concept doc, the GDD that describes the whole game). Say in one line: "Your
-  design documents stay the source of truth; the brief `/prototype` writes is
+  design documents stay the source of truth; the brief `/game-studios-prototype` writes is
   only a summary for the build." The blocker found above goes first under
   "Coming up after that", with `/project-stage-detect` and `/adopt` after it.
 - An engine other than `web`: the blocker stays `→ Next up`. Add under "Also
-  available" that `/prototype --path html` is the fast option: a browser sketch
+  available" that `/game-studios-prototype --path html` is the fast option: a browser sketch
   of the core game, thrown away when the engine build starts.
 
 ---
@@ -408,7 +408,7 @@ Command: `/story-done [story-path]` for an In Review story, or an In Progress on
 
 A grown game with no stories: the heading reads `Minimal path — grown game, [N] of [M] Features
 built` (the brief's `[x]` and `[ ]` lines), ✓ Done names the grow, and Next up is the next
-feature, with `/prototype` as its command.
+feature, with `/game-studios-prototype` as its command.
 
 **Formatting rules:**
 - `✓` for confirmed complete

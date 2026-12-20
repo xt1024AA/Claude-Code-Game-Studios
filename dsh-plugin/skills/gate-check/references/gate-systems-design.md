@@ -12,7 +12,7 @@
 
 **Recommended (not blocking):**
 - [ ] Concept prototype exists in `prototypes/` with a REPORT.md showing PROCEED verdict
-      (`/prototype [core-mechanic]`) — skipping this means GDDs may be written for an
+      (`/game-studios-prototype [core-mechanic]`) — skipping this means GDDs may be written for an
       idea that hasn't been played. Acceptable if the concept is proven by other means.
 
 **Quality Checks:**

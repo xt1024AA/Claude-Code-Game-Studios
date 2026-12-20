@@ -1,6 +1,6 @@
-# /prototype — One-shot 4: Change it
+# /game-studios-prototype — One-shot 4: Change it
 
-> Part of `/prototype`. `SKILL.md` names when to read this file; the settings it
+> Part of `/game-studios-prototype`. `SKILL.md` names when to read this file; the settings it
 > resolved and the rules under its later headings still apply here.
 
 The person has played and asks for a change. Make it without touching what they love, keep the

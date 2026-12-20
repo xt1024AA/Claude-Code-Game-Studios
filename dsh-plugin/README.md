@@ -3,7 +3,7 @@
 把 [Claude Code Game Studios](../README.zh-CN.md) 1.3.0 改造成 DeepSeek Harness（DSH）的持久插件（bundle）。装上后，DSH 会话里会多出 78 个游戏开发技能、49 个专家 agent 人设，以及一条把工作区 `.claude/hooks/` 接到 DSH 事件循环的钩子桥。
 
 - 包名：`dsh-game-studios`
-- 版本：`1.3.0-dsh.1`
+- 版本：`1.3.0-dsh.2`
 - 兼容：DSH `^0.3.0-rc.4`（在 0.3.0-rc.4 上开发）
 - 许可：MIT（继承上游）
 
@@ -26,6 +26,19 @@
 | 钩子桥（`lib/hooks.js`） | — | 在 DSH 事件上运行工作区 `.claude/hooks/` 里的脚本，保持原脚本不改。 |
 
 技能里的 Claude Code 专用写法已由同步脚本改写为 DSH 写法：`${CLAUDE_SKILL_DIR}` 路径、``!`...` `` 预处理、`$ARGUMENTS`、`AskUserQuestion`、`TodoWrite`、`WebSearch`、`WebFetch`、`Skill` / `Agent` 工具名等。原始 `.claude/` 文件保持不变，仓库仍可被 Claude Code 使用。
+
+## 同名技能重命名
+
+DSH 合并技能目录时按名称去重；本插件以 bundled rank 600 注册，其他来源的同名技能可能覆盖本插件的版本。实测本机 profile 中 `dsh-mattpocock-skills-deck` 已提供 `code-review` 与 `prototype`，因此本插件把这两个技能**在插件内**改名为带 `game-studios-` 前缀的名称；仓库 `.claude/skills/` 的原始技能名保持不变，Claude Code 用法不受影响。
+
+| 上游技能（`.claude/skills/`） | 本插件技能名（`dsh-plugin/skills/`） | DSH 中的调用 |
+| --- | --- | --- |
+| `code-review` | `game-studios-code-review` | `/game-studios-code-review` |
+| `prototype` | `game-studios-prototype` | `/game-studios-prototype` |
+
+- 改名由 `scripts/sync-assets.mjs` 里的 `SKILL_RENAME` 映射完成：同步时改写输出目录名、`SKILL.md` frontmatter 的 `name` 与 `description`，以及随包技能与专家人设正文里的斜杠调用引用（例如 `/prototype` → `/game-studios-prototype`、`/code-review` → `/game-studios-code-review`）。
+- 只改技能名与调用引用：`prototypes/` 目录、`the prototype` 等普通词、`.claude/skills/prototype/...` 这类指向仓库原始文件的路径保持不变。
+- 随包技能总数仍是 78 个；以后若发现新的同名技能，在 `SKILL_RENAME` 里加一行映射并重新运行 `node dsh-plugin/scripts/sync-assets.mjs` 即可。
 
 ## 工具
 
@@ -75,7 +88,7 @@ npm test --prefix dsh-plugin
 
 ## 已知限制
 
-- **同名技能**：DSH 在合并技能目录时按优先级去重。本插件以 bundled rank 600 注册，工作区/用户技能和其它插件注册的同名技能（例如 `prototype`、`code-review`、`research`、`tdd`）可能覆盖本插件的版本；需要工作室版本时，可在没有冲突的工作区使用，或直接读取 `dsh-plugin/skills/<名称>/SKILL.md`。
+- **同名技能**：DSH 在合并技能目录时按优先级去重。本插件以 bundled rank 600 注册；`code-review` 与 `prototype` 已在本插件内改名为 `game-studios-code-review` / `game-studios-prototype`（见「同名技能重命名」）。其余技能若与工作区/用户技能或其他插件同名，仍可能被覆盖。
 - **技能预处理**：Claude Code 的 ``!`command` `` 在 DSH 中不会自动执行；同步脚本把它改写成“先运行这条命令”的说明，由模型按需执行。`allowed-tools` 不生效，权限由 DSH 的权限预设与沙箱决定。
 - **agent 人设**：只是随包指令文本；DSH 的 `subagent` 工具不会自动按人设路由。调用 `game_studios_agents` 读取后，把内容作为 `subagent` 的 `prompt` 传给子代理。
 - **`disable-model-invocation` 技能**：8 个技能（`changelog`、`day-one-patch`、`dev-story`、`help`、`hotfix`、`launch-checklist`、`settings`、`story-done`）不出现在模型技能目录，但用户仍可用 `/名称` 直接调用。

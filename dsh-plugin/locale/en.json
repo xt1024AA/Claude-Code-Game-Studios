@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Game Studios",
-    "description": "Bundles the Claude Code Game Studios workflow for DeepSeek Harness: 78 game-development skills, 49 specialist agent personas, and a bridge that runs the studio's session, tool and stop hooks from the workspace's .claude/ directory. Skills appear in the session skill catalog and through /name; agent personas are listed and loaded with game_studios_agents; game_studios_probe reports the mounted assets and hook health."
+    "description": "Bundles the Claude Code Game Studios workflow for DeepSeek Harness: 78 game-development skills, 49 specialist agent personas, and a bridge that runs the studio's session, tool and stop hooks from the workspace's .claude/ directory. Skills appear in the session skill catalog and through /name; agent personas are listed and loaded with game_studios_agents; game_studios_probe reports the mounted assets and hook health. Two skills that collide with other installed skills are bundled as game-studios-code-review and game-studios-prototype."
   }
 }

@@ -90,6 +90,27 @@ const BARE_TOOL_MAP = new Map([
   ["WebFetch", "`web_fetch`"],
 ]);
 
+// Skills whose upstream names collide with skills already installed in the
+// target DSH profile. They are renamed only inside this plugin; the Claude
+// Code originals under .claude/skills keep their original names.
+const SKILL_RENAME = new Map([
+  ["code-review", "game-studios-code-review"],
+  ["prototype", "game-studios-prototype"],
+]);
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function applySkillRenames(text) {
+  let out = text;
+  for (const [from, to] of SKILL_RENAME) {
+    const pattern = new RegExp("(^|[^A-Za-z0-9_./-])/" + escapeRegExp(from) + "(?![A-Za-z0-9_-])", "g");
+    out = out.replace(pattern, (_match, prefix) => prefix + "/" + to);
+  }
+  return out;
+}
+
 function rewriteShellPreprocessing(command) {
   const cleaned = command.split("${CLAUDE_SKILL_DIR}/../../").join(".claude/");
   return [
@@ -169,17 +190,19 @@ function syncSkills() {
     const sourceFile = join(sourceDir, "SKILL.md");
     if (!existsSync(sourceFile)) continue;
     const { data, body } = splitFrontmatter(readFileSync(sourceFile, "utf8"));
-    const name = String(data.name || entry.name);
-    const description = String(data.description || "").trim();
+    const sourceName = String(data.name || entry.name);
+    const name = SKILL_RENAME.get(sourceName) || sourceName;
+    const description = applySkillRenames(String(data.description || "").trim());
     if (!description) throw new Error(`skill ${entry.name} has no description`);
     const userInvocable = boolValue(data["user-invocable"], true);
     const modelInvocable = !boolValue(data["disable-model-invocation"], false);
-    const outputDir = join(SKILLS_OUT, entry.name);
+    const outputDir = join(SKILLS_OUT, SKILL_RENAME.get(entry.name) || entry.name);
     cpSync(sourceDir, outputDir, { recursive: true });
     for (const mdFile of walkMarkdown(outputDir)) {
       const rel = mdFile.slice(outputDir.length + 1).split("\\").join("/");
       if (rel === "SKILL.md") continue;
-      writeFileSync(mdFile, transformBody(readFileSync(mdFile, "utf8")), "utf8");
+      const transformed = applySkillRenames(transformBody(readFileSync(mdFile, "utf8")));
+      writeFileSync(mdFile, transformed, "utf8");
     }
     const frontmatter = [
       "---",
@@ -190,7 +213,11 @@ function syncSkills() {
       "---",
       "",
     ].join("\n");
-    const content = `${frontmatter}${SKILL_NOTE}\n\n${transformBody(body).trimStart()}`;
+    const renameNote = SKILL_RENAME.has(sourceName)
+      ? `> DSH note: this skill is bundled as \`${name}\` (renamed from \`${sourceName}\` so it does not collide with another installed skill of that name).`
+      : "";
+    const note = renameNote ? `${SKILL_NOTE}\n${renameNote}` : SKILL_NOTE;
+    const content = `${frontmatter}${note}\n\n${applySkillRenames(transformBody(body)).trimStart()}`;
     writeFileSync(join(outputDir, "SKILL.md"), content, "utf8");
     count += 1;
   }
@@ -206,7 +233,7 @@ function syncAgents() {
     if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
     const { data, body } = splitFrontmatter(readFileSync(join(AGENTS_SRC, entry.name), "utf8"));
     const name = String(data.name || entry.name.slice(0, -3));
-    const description = String(data.description || "").trim();
+    const description = applySkillRenames(String(data.description || "").trim());
     if (!description) throw new Error(`agent ${entry.name} has no description`);
     const frontmatter = ["---", `name: ${JSON.stringify(name)}`, `description: ${JSON.stringify(description)}`];
     for (const key of ["tools", "model", "maxTurns", "disallowedTools", "skills", "memory", "isolation"]) {
@@ -214,12 +241,14 @@ function syncAgents() {
         const raw = String(data[key]);
         const value = key === "tools" || key === "disallowedTools"
           ? raw.split(",").map((part) => BACKTICK_TOOL_MAP.get(part.trim()) || part.trim()).join(", ")
-          : raw;
+          : key === "skills"
+            ? raw.replace(/[a-z0-9-]+/g, (token) => SKILL_RENAME.get(token) || token)
+            : raw;
         frontmatter.push(`${key}: ${JSON.stringify(value)}`);
       }
     }
     frontmatter.push("---", "");
-    const content = `${frontmatter.join("\n")}\n${transformBody(body).trimStart()}`;
+    const content = `${frontmatter.join("\n")}\n${applySkillRenames(transformBody(body)).trimStart()}`;
     writeFileSync(join(AGENTS_OUT, `${name}.md`), content, "utf8");
     count += 1;
   }

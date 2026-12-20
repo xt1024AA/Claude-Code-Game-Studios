@@ -91,7 +91,7 @@ named.
 ### `minimal`: build the epic from the brief
 
 1. **No `design/game-brief.md`:** stop. "There is no brief to build stories from
-   yet: run `/prototype` and say the game in one line; it writes the one-page brief and a
+   yet: run `/game-studios-prototype` and say the game in one line; it writes the one-page brief and a
    first build (`/brainstorm` first if you have no idea yet)." When the code root
    already holds the game (10 or more source files), name `/reverse-document design
    [code root]` instead.

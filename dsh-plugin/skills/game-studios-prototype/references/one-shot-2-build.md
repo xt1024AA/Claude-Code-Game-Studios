@@ -1,6 +1,6 @@
-# /prototype — One-shot 2: The build
+# /game-studios-prototype — One-shot 2: The build
 
-> Part of `/prototype`. `SKILL.md` names when to read this file; the settings it
+> Part of `/game-studios-prototype`. `SKILL.md` names when to read this file; the settings it
 > resolved and the rules under its later headings still apply here.
 
 A good brief built at high effort makes the deepest games; the same brief at medium makes thinner ones. The build follows the brief and the rules below, nothing else from Claude Code Game Studios: the genre sheet has done its work in the brief.

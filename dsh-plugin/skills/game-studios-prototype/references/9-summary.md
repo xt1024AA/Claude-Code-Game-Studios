@@ -1,6 +1,6 @@
-# /prototype — Phase 9: Summary and Next Steps
+# /game-studios-prototype — Phase 9: Summary and Next Steps
 
-> Part of `/prototype`. `SKILL.md` names when to read this file; the settings it
+> Part of `/game-studios-prototype`. `SKILL.md` names when to read this file; the settings it
 > resolved and the rules under its later headings still apply here.
 
 ## Phase 9: Summary and Next Steps
@@ -39,10 +39,10 @@ two questions (plain text, one at a time):
 Ask: "May I write this to `[folder]/PIVOT-NOTE.md`?"
 
 If yes, write the file with: original hypothesis, what to keep, what to change, and
-the revised hypothesis for the next prototype. The next `/prototype` run picks it
+the revised hypothesis for the next prototype. The next `/game-studios-prototype` run picks it
 up at the start of Phase 1.
 
-- Run `/prototype [revised-concept]` to test the adjusted direction
+- Run `/game-studios-prototype [revised-concept]` to test the adjusted direction
 - Or `/brainstorm [hint]` if the concept needs more fundamental rethinking
 
 **If KILL:**

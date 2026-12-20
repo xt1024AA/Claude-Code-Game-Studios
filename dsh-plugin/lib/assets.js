@@ -6,7 +6,7 @@ export const PLUGIN_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const SKILLS_DIR = join(PLUGIN_DIR, 'skills');
 export const AGENTS_DIR = join(PLUGIN_DIR, 'agents');
 export const PLUGIN_NAME = 'dsh-game-studios';
-export const PLUGIN_VERSION = '1.3.0-dsh.1';
+export const PLUGIN_VERSION = '1.3.0-dsh.2';
 
 const LF = String.fromCharCode(10);
 const DQUOTE = String.fromCharCode(34);

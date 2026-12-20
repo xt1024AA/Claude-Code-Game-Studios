@@ -1,8 +1,9 @@
 ---
-name: "code-review"
+name: "game-studios-code-review"
 description: "Architectural review of written code: coding standards, SOLID, testability, performance."
 ---
 > DSH note: paths starting with `.claude/` are relative to the repository root; other relative paths resolve against this skill's base directory reported by the `skill` tool.
+> DSH note: this skill is bundled as `game-studios-code-review` (renamed from `code-review` so it does not collide with another installed skill of that name).
 
 > **Run this before proceeding** (from the repository root):
 > `bash ".claude/hooks/yaml-helper.sh" resolve_config --keys automation`
@@ -75,7 +76,7 @@ If no engine is configured (no `engine.name` in `project.yaml`, and `technical-p
 
 ## Phase 3: ADR Compliance Check
 
-**Argument:** `/code-review [file(s)]` may optionally include a story file path as the last argument (e.g., `/code-review Assets/Scripts/Combat/Attack.cs production/epics/combat/story-001.md`). If a story path is provided, read it to extract the governing ADR reference.
+**Argument:** `/game-studios-code-review [file(s)]` may optionally include a story file path as the last argument (e.g., `/game-studios-code-review Assets/Scripts/Combat/Attack.cs production/epics/combat/story-001.md`). If a story path is provided, read it to extract the governing ADR reference.
 
 Search for ADR references in, in priority order:
 1. The story file (if provided as argument)
@@ -84,7 +85,7 @@ Search for ADR references in, in priority order:
 
 Look for patterns like `ADR-NNNN` or `docs/architecture/adr-` (either case).
 
-If no ADR references found, note: "No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the story path: `/code-review [files] [story-path]`."
+If no ADR references found, note: "No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the story path: `/game-studios-code-review [files] [story-path]`."
 
 For each referenced ADR, load **only the sections this check needs — never an unbounded full read.** A substantial ADR exceeds the 25k-token read cap, and a capped read's only recovery is paging the remainder — the most expensive way to read a file. Use the same pattern as `/dev-story` and `/create-stories`:
 
@@ -271,11 +272,11 @@ Ask:
     - `[B] Run /story-done now — suggestions noted for later`
     - `[C] Stop here`
   - If CHANGES REQUIRED:
-    - `[A] Fix the issues and re-run /code-review`
+    - `[A] Fix the issues and re-run /game-studios-code-review`
     - `[B] Run /story-done anyway with noted exceptions`
     - `[C] Stop here`
   - If NOT ASSESSED:
-    - `[A] Fix what stopped the review (point me at the code, run /setup-engine, or fix the unreadable ADR reference), then re-run /code-review`
+    - `[A] Fix what stopped the review (point me at the code, run /setup-engine, or fix the unreadable ADR reference), then re-run /game-studios-code-review`
     - `[B] Stop here`
 
 If an ARCHITECTURAL VIOLATION is found:

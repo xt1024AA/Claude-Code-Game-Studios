@@ -53,9 +53,9 @@ of starting over; its In your words section is never rewritten, only added to.
    **No engine set, at this tier:** the pick is the only question. (`engine.name` in
    `project.yaml` absent, empty or `web`.) On the pick, write nothing and say, with the picked
    concept and their hint in the brackets:
-   "Type `/prototype <the picked concept, in their words>` to build it: it asks one round of
+   "Type `/game-studios-prototype <the picked concept, in their words>` to build it: it asks one round of
    questions, writes the one-page brief from the genre's sheet and builds a playable browser
-   game." End with `Verdict: COMPLETE — concept picked; /prototype writes
+   game." End with `Verdict: COMPLETE — concept picked; /game-studios-prototype writes
    the brief.` Go on to step 2 only when they ask to write the brief here first ("write it
    down", "formalize it", or `/start`'s `Formalize it first`).
 2. **Fill the brief** in conversation, several fields per exchange:
@@ -92,8 +92,8 @@ of starting over; its In your words section is never rewritten, only added to.
    `design/game-brief.md`, creating folders as needed. Never write `design/gdd/game-concept.md`
    at this tier.
 4. **Next steps.** Read `engine.name` in `project.yaml`:
-   - **Absent, empty or `web`:** one step, `/prototype`: it builds the brief as a playable
-     browser game, after a card of what it will build. Say "Type `/prototype` to build
+   - **Absent, empty or `web`:** one step, `/game-studios-prototype`: it builds the brief as a playable
+     browser game, after a card of what it will build. Say "Type `/game-studios-prototype` to build
      it." and do not start it yourself: a typed `/brainstorm` runs its turn on this skill's model,
      and the build must run on the session's.
    - **An engine set:**
@@ -101,7 +101,7 @@ of starting over; its In your words section is never rewritten, only added to.
         `/create-epics` or `/sprint-plan`; the build order is the plan.
      2. `/dev-story`: the first line of game code.
 
-     Then one line: "`/prototype --path html` makes a browser sketch first; not recommended, since
+     Then one line: "`/game-studios-prototype --path html` makes a browser sketch first; not recommended, since
      the game is rebuilt in [engine]."
 
    Then one summary line: the pitch, the number of Features, and `design/game-brief.md`. End with

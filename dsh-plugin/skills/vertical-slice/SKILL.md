@@ -37,7 +37,7 @@ It validates:
 4. **Velocity** (how long did this take? That's your real production rate estimate.)
 
 **Earlier in the project?** If you haven't written GDDs yet and want to validate
-whether the core idea is worth designing, run `/prototype` (concept prototype) instead.
+whether the core idea is worth designing, run `/game-studios-prototype` (concept prototype) instead.
 
 ---
 
@@ -395,7 +395,7 @@ Ask: "May I append this to `prototypes/GRAVEYARD.md`?" If yes, add one entry:
 ```
 
 - Return to `/brainstorm` with what you learned
-- Or run `/prototype [new-concept]` to test a new direction cheaply first
+- Or run `/game-studios-prototype [new-concept]` to test a new direction cheaply first
 
 **If NOT ASSESSED:**
 
@@ -414,7 +414,7 @@ checkpoint is where to resume — and, after asking, update REPORT.md and its
 - If recommendation is PROCEED, production implementation is written from scratch
   using the slice as a design reference only
 - This is the engine route. A browser one-shot does not go through a slice to become the game:
-  it grows in place from `/prototype`.
+  it grows in place from `/game-studios-prototype`.
 - Scope cuts are acceptable; quality cuts are not — a low-quality slice proves nothing
 - Total effort: 1–3 weeks. If longer, scope is too large — cut the slice, not the quality.
 - Day 3 sunk cost rule: if the full game loop cycle is not demonstrable by then,

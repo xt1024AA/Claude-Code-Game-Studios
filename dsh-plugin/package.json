@@ -1,6 +1,6 @@
 {
   "name": "dsh-game-studios",
-  "version": "1.3.0-dsh.1",
+  "version": "1.3.0-dsh.2",
   "private": true,
   "type": "module",
   "description": "Claude Code Game Studios as a DeepSeek Harness plugin: 78 game-development skills, 49 specialist agent personas, and the studio hook bridge.",

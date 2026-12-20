@@ -1,6 +1,6 @@
-# /prototype — One-shot 1: The questions and the brief
+# /game-studios-prototype — One-shot 1: The questions and the brief
 
-> Part of `/prototype`. `SKILL.md` names when to read this file; the settings it
+> Part of `/game-studios-prototype`. `SKILL.md` names when to read this file; the settings it
 > resolved and the rules under its later headings still apply here.
 
 A good brief is what makes a one-shot work: built from a vague one, the game is thin whatever

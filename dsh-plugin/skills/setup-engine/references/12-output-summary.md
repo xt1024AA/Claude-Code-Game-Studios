@@ -30,7 +30,7 @@ the code root)?
 
 **No game yet:**
 ```
-2. Make a game: run /prototype and say the game in one line. On Web it is
+2. Make a game: run /game-studios-prototype and say the game in one line. On Web it is
    playable; on an engine it is a quick test build.
 3. Play it, then ask for changes in plain words ("make the jump higher").
 4. Not sure what comes next? /next-step names the one next step.

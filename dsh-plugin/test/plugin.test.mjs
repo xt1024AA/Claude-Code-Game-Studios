@@ -24,6 +24,8 @@ import { apply } from '../index.js'
 
 const PLUGIN_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const REPO_ROOT = resolve(PLUGIN_DIR, '..')
+const SLASH_PROTOTYPE = /(^|[^A-Za-z0-9_./-])\/prototype(?![A-Za-z0-9_-])/
+const SLASH_CODE_REVIEW = /(^|[^A-Za-z0-9_./-])\/code-review(?![A-Za-z0-9_-])/
 
 function createFakeCtx() {
   const toolMap = new Map()
@@ -144,10 +146,19 @@ test('plugin apply registers tools, skills provider and session context', async 
   assert.equal(new Set(candidates.map((candidate) => candidate.name)).size, 78)
   assert.ok(candidates.every((candidate) => candidate.provider === 'game-studios'))
   assert.ok(candidates.every((candidate) => typeof candidate.invocation.modelInvocable === 'boolean'))
+  const bundledNames = new Set(candidates.map((candidate) => candidate.name))
+  assert.ok(bundledNames.has('game-studios-code-review'))
+  assert.ok(bundledNames.has('game-studios-prototype'))
+  assert.ok(!bundledNames.has('code-review'))
+  assert.ok(!bundledNames.has('prototype'))
   const first = candidates.find((candidate) => candidate.name === 'next-step')
   const definition = await provider.get(first, {})
   assert.ok(definition.content.includes('Next Step'))
   assert.equal(definition.resourceBase.kind, 'directory')
+  const protoCandidate = candidates.find((candidate) => candidate.name === 'game-studios-prototype')
+  const protoDefinition = await provider.get(protoCandidate, {})
+  assert.ok(protoDefinition.content.includes('game-studios-prototype'))
+  assert.ok(protoDefinition.content.includes('renamed from `prototype`'))
 
   const probe = await fake.toolMap.get('game_studios_probe').execute({ echo: 'hello' }, {})
   assert.equal(probe.ok, true)
@@ -175,11 +186,39 @@ test('plugin apply registers tools, skills provider and session context', async 
 })
 
 test('generated skill directories keep their reference files', () => {
-  const prototype = readFileSync(join(SKILLS_DIR, 'prototype', 'SKILL.md'), 'utf8')
+  const prototype = readFileSync(join(SKILLS_DIR, 'game-studios-prototype', 'SKILL.md'), 'utf8')
   assert.ok(prototype.includes('references/one-shot-1-card.md'))
-  const card = readFileSync(join(SKILLS_DIR, 'prototype', 'references', 'one-shot-1-card.md'), 'utf8')
+  const card = readFileSync(join(SKILLS_DIR, 'game-studios-prototype', 'references', 'one-shot-1-card.md'), 'utf8')
   assert.ok(card.length > 0)
   assert.ok(AGENTS_DIR.endsWith('agents'))
+})
+
+test('colliding skills are renamed inside the plugin and references follow', () => {
+  const names = new Set(listBundledSkills().map((skill) => skill.name))
+  assert.ok(names.has('game-studios-code-review'))
+  assert.ok(names.has('game-studios-prototype'))
+  assert.ok(!names.has('code-review'))
+  assert.ok(!names.has('prototype'))
+  const prototype = readBundledSkill(join(SKILLS_DIR, 'game-studios-prototype', 'SKILL.md'))
+  assert.ok(prototype)
+  assert.equal(prototype.name, 'game-studios-prototype')
+  assert.match(prototype.body, /renamed from `prototype`/)
+  assert.doesNotMatch(prototype.body, SLASH_PROTOTYPE)
+  const start = readBundledSkill(join(SKILLS_DIR, 'start', 'SKILL.md'))
+  assert.ok(start)
+  assert.match(start.description, /\/game-studios-prototype/)
+  assert.doesNotMatch(start.description, SLASH_PROTOTYPE)
+  const brainstorm = readBundledSkill(join(SKILLS_DIR, 'brainstorm', 'SKILL.md'))
+  assert.match(brainstorm.body, /\/game-studios-prototype/)
+  assert.doesNotMatch(brainstorm.body, SLASH_PROTOTYPE)
+  const devStory = readBundledSkill(join(SKILLS_DIR, 'dev-story', 'SKILL.md'))
+  assert.match(devStory.body, /\/game-studios-code-review/)
+  assert.doesNotMatch(devStory.body, SLASH_CODE_REVIEW)
+  const prototyper = readBundledAgent('prototyper')
+  assert.match(prototyper.body, /\/game-studios-prototype/)
+  assert.doesNotMatch(prototyper.body, SLASH_PROTOTYPE)
+  const lead = readBundledAgent('lead-programmer')
+  assert.match(lead.body, /\/game-studios-code-review/)
 })
 
 test('bash resolution finds an executable on this host', () => {

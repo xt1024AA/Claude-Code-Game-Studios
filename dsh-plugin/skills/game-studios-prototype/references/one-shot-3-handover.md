@@ -1,6 +1,6 @@
-# /prototype — One-shot 3: Hand over
+# /game-studios-prototype — One-shot 3: Hand over
 
-> Part of `/prototype`. `SKILL.md` names when to read this file; the settings it
+> Part of `/game-studios-prototype`. `SKILL.md` names when to read this file; the settings it
 > resolved and the rules under its later headings still apply here.
 
 Hand over in this order, in one reply: the screenshot and the card, then the commit question as
@@ -36,7 +36,7 @@ References: <file> for <what it set>; <sound or link> (note only: not heard | no
 Guessed: <what the build decided that the brief did not say>
 Effort: <the build's effort>
 Built in <minutes> minutes
-Next: play it first; then /setup-engine <engine>, and /prototype --path engine for what only the engine can answer
+Next: play it first; then /setup-engine <engine>, and /game-studios-prototype --path engine for what only the engine can answer
 Not yet played by a person.
 ```
 
@@ -117,7 +117,7 @@ A vague answer gets one follow-up at most. Then, in one reply:
 - **Keep going:** One-shot 5 (`SKILL.md`): its one question, keep iterating or grow it.
 - **Change direction:** ask in plain text, "What should the next version keep, and what should
   change most?", write `prototypes/<name>/PIVOT-NOTE.md` from the answer (what to keep, what to
-  change: the next brief reads it), then offer the next game: `/prototype <the changed idea, in
+  change: the next brief reads it), then offer the next game: `/game-studios-prototype <the changed idea, in
   their words>`.
 - **Drop it:** say in one line that it is dropped and the game stays in `prototypes/<name>/`,
   then offer `/brainstorm` for another idea.

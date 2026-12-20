@@ -109,7 +109,7 @@ The tools need `^22.12 || ^24 || >=26`.
 
 - **Absent or too old:** say it plainly and stop: "A web project needs Node.js
   22.12 or later; 24 is the current long-term release (nodejs.org). Install it
-  and run `/setup-engine web` again. `/prototype` makes browser games without
+  and run `/setup-engine web` again. `/game-studios-prototype` makes browser games without
   Node." Found too old, name the version found.
 - **In range:** say so in one line and go on.
 
@@ -225,7 +225,7 @@ differs. Do not edit `VERSION.md`: its
    `package-lock.json` pins (about 90 packages from the npm registry, more with a
    starter's library), runs their
    install scripts, and needs the network; npm's own proxy settings apply.
-   Declined or offline: say what still works (`/prototype`, `page-shot.sh`), and
+   Declined or offline: say what still works (`/game-studios-prototype`, `page-shot.sh`), and
    that the build and the tests wait for `npm ci`.
 
 ## W6. Build, test and look

@@ -1,6 +1,6 @@
-# /prototype — The one-shot's files
+# /game-studios-prototype — The one-shot's files
 
-> Part of `/prototype`. `SKILL.md` names when to read this file; the settings it
+> Part of `/game-studios-prototype`. `SKILL.md` names when to read this file; the settings it
 > resolved and the rules under its later headings still apply here.
 
 **In this file:** The folder · config.js · Built to be checked · 3D · Origin lines and
