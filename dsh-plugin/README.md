@@ -31,7 +31,7 @@
 
 | 工具 | 只读 | 说明 |
 | --- | --- | --- |
-| `game_studios_probe` | 是 | 报告插件版本、随包技能/人设数量、技能提供器是否注册、当前工具面、工作区是否带工作室钩子。 |
+| `game_studios_probe` | 是 | 报告插件版本、随包技能/人设数量、技能提供器是否注册、当前工具面、工作区是否带工作室钩子，以及钩子桥解析到的 bash 路径。 |
 | `game_studios_agents` | 是 | `action: "list"`（默认）列出 49 个人设摘要；`action: "read", name: "<名称>"` 返回该人设的完整指令、模型档位、工具授权与技能。 |
 
 ## 钩子桥
@@ -55,7 +55,8 @@
 - 工具名映射：`read`→`Read`、`write`→`Write`、`edit`→`Edit`、`win_bash`/`bash`→`Bash`、`pwsh`/`powershell`→`PowerShell`。`apply_patch` 不映射（其参数不是 `file_path` 形状）。
 - 警告与提示以 `[Game Studios hooks]` 文本块追加到对应工具结果末尾；阻断（退出码 2）返回 `deny` 并把 stderr 作为原因。
 - 为降低开销，桥在 JS 层先做与脚本一致的快速过滤（例如只有命令里出现 `git commit` 才启动 `validate-commit.sh`），不会改变脚本本身的判断。
-- 需要 `bash` 在 PATH 上（Windows 安装 Git for Windows）。没有 bash 时钩子静默跳过，技能与工具仍可用。
+- 宿主进程不依赖 PATH 里的 `bash`：桥按 `DSH_GAME_STUDIOS_BASH` → `CLAUDE_CODE_GIT_BASH_PATH` → Git for Windows 常见安装目录 → DSH 自带 win-bash 运行时（`~/.dsh/win-bash/runtime/*/usr/bin/bash.exe`）→ `where bash` 的顺序解析 bash，并把 bash 目录与 Git 的 `cmd`/`bin`/`usr/bin`/`mingw64/bin` 前置到子进程 PATH，脚本里的 `git`、coreutils 与 `bash` 子调用都能找到。
+- 找不到 bash 时钩子跳过，并在下一次工具结果里提示一次（安装 Git for Windows 或设置 `DSH_GAME_STUDIOS_BASH` 即可），技能与工具不受影响。
 - 在 `cordis.patch.yml` 的该行 `config` 里设 `hooks: false` 可整体关闭钩子桥。
 
 ## 开发
@@ -80,7 +81,7 @@ npm test --prefix dsh-plugin
 - **`disable-model-invocation` 技能**：8 个技能（`changelog`、`day-one-patch`、`dev-story`、`help`、`hotfix`、`launch-checklist`、`settings`、`story-done`）不出现在模型技能目录，但用户仍可用 `/名称` 直接调用。
 - **钩子覆盖**：只接入了 `.claude/settings.json` 中当前启用的 8 类钩子；`notify.sh` 未接入。`validate-write.sh` 对子代理的写限制依赖 `agent_type`，桥用会话 `origin: "subagent"` 推断并传 `subagent`。
 - **上下文注入**：SessionStart 输出在 `agent/created` 时运行并写入运行时上下文；`/compact` 后若 DSH 没有触发新的 `agent/created`，上下文不会自动重跑（DSH 的压缩摘要已保留会话状态）。
-- **跨平台**：在 Windows 上需要 Git Bash；`bash` 不在 PATH 时钩子被跳过，`game_studios_probe` 的 `hooksAvailable` 只反映工作区文件是否存在。
+- **跨平台**：在 Windows 上需要 Git for Windows（或 DSH 自带的 win-bash 运行时）；桥会自动定位 bash，找不到时跳过钩子并提示一次。`game_studios_probe` 的 `hooksAvailable` 只反映工作区文件是否存在，`bashAvailable` / `bashPath` 报告解析结果。
 
 ## 目录结构
 

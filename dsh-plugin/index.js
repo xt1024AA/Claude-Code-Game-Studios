@@ -25,6 +25,7 @@ import {
 } from './lib/assets.js'
 import {
   hasGameStudiosHooks,
+  resolveBash,
   runPostToolHooks,
   runPreCompactHook,
   runPreToolHooks,
@@ -205,6 +206,8 @@ const PROBE_OUTPUT_SCHEMA = {
     skillsMountDetail: { type: 'string' },
     workspaceRoot: { type: 'string' },
     hooksAvailable: { type: 'boolean' },
+    bashPath: { type: 'string' },
+    bashAvailable: { type: 'boolean' },
     toolSurface: {
       type: 'object',
       additionalProperties: false,
@@ -236,6 +239,8 @@ const PROBE_OUTPUT_SCHEMA = {
     'skillsMountDetail',
     'workspaceRoot',
     'hooksAvailable',
+    'bashPath',
+    'bashAvailable',
     'toolSurface',
   ],
 }
@@ -247,6 +252,7 @@ function renderProbe(value) {
     `Bundled agent personas: ${value.agentsCount} in ${value.bundledAgentsDir} (${value.bundledAgentsDirExists ? 'present' : 'missing'})`,
     `Skills provider: ${value.skillsProvider} — ${value.skillsMounted ? 'registered' : 'not registered'} (${value.skillsMountDetail})`,
     `Workspace root: ${value.workspaceRoot || '(none detected)'}; studio hooks: ${value.hooksAvailable ? 'available' : 'not found'}`,
+    `Bash for hooks: ${value.bashAvailable ? value.bashPath : 'not found'}`,
     `Tool surface: attempted ${value.toolSurface.attempted}, registered ${value.toolSurface.registered}, visible now ${value.toolSurface.registryReadable ? value.toolSurface.visibleAtCall : 'unknown'}`,
   ]
   if (value.toolSurface.missing.length > 0) lines.push(`Missing tools: ${value.toolSurface.missing.join(', ')}`)
@@ -280,6 +286,7 @@ function createProbeTool(ctx) {
       const snapshot = toolSurfaceSnapshot(ctx)
       const cwd = resolveCwd(ctx, exec?.agent)
       const root = findProjectRoot(cwd)
+      const bash = resolveBash()
       const value = {
         ok: true,
         plugin: PLUGIN_NAME,
@@ -296,6 +303,8 @@ function createProbeTool(ctx) {
         skillsMountDetail: skillsMount.detail,
         workspaceRoot: root ?? '',
         hooksAvailable: root ? hasGameStudiosHooks(root) : false,
+        bashPath: bash ?? '',
+        bashAvailable: Boolean(bash),
         toolSurface: {
           attempted: toolRegistration.names.length,
           registered: toolRegistration.registered.length,
@@ -535,7 +544,10 @@ function wireHooks(ctx, config) {
     if (!root || !hasGameStudiosHooks(root)) return next()
     try {
       const outcome = await runPreToolHooks(root, exec)
-      if (outcome.denyReason) return { kind: 'deny', reason: outcome.denyReason }
+      if (outcome.denyReason) {
+        pendingWarnings.delete(exec.token)
+        return { kind: 'deny', reason: outcome.denyReason }
+      }
       if (outcome.warnings.length > 0) pendingWarnings.set(exec.token, outcome.warnings)
     } catch (err) {
       ctx.logger?.warn?.(`${TAG} pre-tool hooks failed: ${err?.message ?? err}`)

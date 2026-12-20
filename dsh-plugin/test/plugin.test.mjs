@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -12,7 +12,14 @@ import {
   readBundledAgent,
   readBundledSkill,
 } from '../lib/assets.js'
-import { hasGameStudiosHooks, mapToolName, parseHookOutput } from '../lib/hooks.js'
+import {
+  hasGameStudiosHooks,
+  mapToolName,
+  parseHookOutput,
+  resolveBash,
+  runHook,
+  runPreToolHooks,
+} from '../lib/hooks.js'
 import { apply } from '../index.js'
 
 const PLUGIN_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -150,6 +157,8 @@ test('plugin apply registers tools, skills provider and session context', async 
   assert.equal(probe.skillsMounted, true)
   assert.equal(probe.hooksAvailable, true)
   assert.equal(probe.echo, 'hello')
+  assert.equal(probe.bashAvailable, Boolean(resolveBash()))
+  assert.equal(typeof probe.bashPath, 'string')
   assert.equal(probe.toolSurface.visibleAtCall, 2)
   assert.equal(probe.toolSurface.missing.length, 0)
 
@@ -171,4 +180,42 @@ test('generated skill directories keep their reference files', () => {
   const card = readFileSync(join(SKILLS_DIR, 'prototype', 'references', 'one-shot-1-card.md'), 'utf8')
   assert.ok(card.length > 0)
   assert.ok(AGENTS_DIR.endsWith('agents'))
+})
+
+test('bash resolution finds an executable on this host', () => {
+  const bash = resolveBash()
+  assert.ok(bash === null || existsSync(bash))
+  if (process.platform === 'win32') {
+    assert.ok(bash, 'expected a bash executable (Git for Windows or the DSH win-bash runtime)')
+  }
+})
+
+test('hook bridge runs studio scripts with the resolved bash', { skip: !resolveBash() }, async () => {
+  const result = await runHook(
+    join(REPO_ROOT, '.claude', 'hooks', 'validate-push.sh'),
+    {
+      hook_event_name: 'PreToolUse',
+      cwd: REPO_ROOT,
+      session_id: 'test-session',
+      transcript_path: '',
+      tool_name: 'Bash',
+      tool_input: { command: 'git push origin main' },
+    },
+    REPO_ROOT,
+    { timeoutMs: 20000 },
+  )
+  assert.equal(result.code, 0)
+  assert.match(result.stdout, /protected branch/)
+  const parsed = parseHookOutput(result.stdout)
+  assert.ok(parsed.messages.some((message) => message.includes('protected branch')))
+})
+
+test('pre-tool bridge surfaces studio warnings without spawn errors', { skip: !resolveBash() }, async () => {
+  const outcome = await runPreToolHooks(REPO_ROOT, {
+    name: 'win_bash',
+    arguments: { command: 'git push origin main' },
+    signal: new AbortController().signal,
+  })
+  assert.equal(outcome.denyReason, '')
+  assert.ok(outcome.warnings.some((line) => line.includes('protected branch')))
 })
